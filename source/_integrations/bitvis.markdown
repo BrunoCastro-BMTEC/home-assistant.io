@@ -23,7 +23,7 @@ Because data is pushed directly from the device, no cloud connection or polling 
 
 {% include integrations/config_flow.md %}
 
-### Configuration parameters
+## Configuration parameters
 
 {% configuration_basic %}
 Host:
