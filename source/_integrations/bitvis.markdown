@@ -17,7 +17,7 @@ ha_domain: bitvis
 ha_integration_type: device
 ---
 
-The **Bitvis Power Hub** {% term integration %} reads real-time electricity data from a [Bitvis Power Hub](https://bitvis.no/) device. The Power Hub connects to the HAN port (Home Area Network) on your smart electricity meter and pushes measurements to Home Assistant over your local network using UDP.
+The **Bitvis Power Hub** {% term integration %} reads real-time electricity data from a [Bitvis Power Hub](https://bitvis.se/) device. The Power Hub connects to the HAN port (Home Area Network) on your smart electricity meter and pushes measurements to Home Assistant over your local network using UDP.
 
 Because data is pushed directly from the device, no cloud connection or polling is required.
 
