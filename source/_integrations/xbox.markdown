@@ -102,6 +102,11 @@ The `send_command` action sends controller commands or text input to the Xbox co
 
 **Available commands**: `A`, `B`, `X`, `Y`, `Up`, `Down`, `Left`, `Right`, `Menu`, `View`, `Nexus`, `WakeUp`, `TurnOff`, `Reboot`, `Mute`, `Unmute`, `Play`, `Pause`, `Next`, `Previous`,`GoHome`, `GoBack`, `ShowGuideTab`, `ShowGuide`
 
+{% note %}
+
+Any value in `command` that does **not** match a supported command will be sent as literal text input. To force sending text that matches a command, prefix it with `text:`, for example `text:A`
+{% endnote %}
+
 #### Examples
 
 ```yaml
