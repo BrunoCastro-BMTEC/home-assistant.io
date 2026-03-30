@@ -88,9 +88,6 @@ The following diagnostic sensors are also available:
 | WiFi signal strength | Received signal strength (dBm) |
 | HAN messages successfully parsed | Counter of successfully parsed HAN port messages |
 | HAN buffer overflows | Counter of HAN port buffer overflow events |
-| MAC address | Device MAC address |
-| Model | Device model name |
-| Software version | Installed firmware version |
 
 ## Removing the integration
 
