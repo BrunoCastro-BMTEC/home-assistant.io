@@ -49,43 +49,67 @@ The following sensors are provided, depending on the capabilities of your smart 
 
 ### Power
 
-| Sensor | Description |
-|---|---|
-| Active power import | Total active power consumed from the grid (kW) |
-| Active power export | Total active power delivered to the grid (kW) |
-| Active power import L1/L2/L3 | Per-phase active power consumed (kW) |
-| Active power export L1/L2/L3 | Per-phase active power delivered (kW) |
-| Reactive power import | Total reactive power consumed (kvar) |
-| Reactive power export | Total reactive power delivered (kvar) |
-| Reactive power import L1/L2/L3 | Per-phase reactive power consumed (kvar) |
-| Reactive power export L1/L2/L3 | Per-phase reactive power delivered (kvar) |
+- **Active power import**
+  - **Description**: Total active power consumed from the grid (kW).
+
+- **Active power export**
+  - **Description**: Total active power delivered to the grid (kW).
+
+- **Active power import L1/L2/L3**
+  - **Description**: Per-phase active power consumed (kW).
+
+- **Active power export L1/L2/L3**
+  - **Description**: Per-phase active power delivered (kW).
+
+- **Reactive power import**
+  - **Description**: Total reactive power consumed (kvar).
+
+- **Reactive power export**
+  - **Description**: Total reactive power delivered (kvar).
+
+- **Reactive power import L1/L2/L3**
+  - **Description**: Per-phase reactive power consumed (kvar).
+
+- **Reactive power export L1/L2/L3**
+  - **Description**: Per-phase reactive power delivered (kvar).
 
 ### Voltage and current
 
-| Sensor | Description |
-|---|---|
-| Voltage L1/L2/L3 | Phase voltages (V) |
-| Current L1/L2/L3 | Phase currents (A) |
+- **Voltage L1/L2/L3**
+  - **Description**: Phase voltages (V).
+
+- **Current L1/L2/L3**
+  - **Description**: Phase currents (A).
 
 ### Energy
 
-| Sensor | Description |
-|---|---|
-| Active energy import | Cumulative active energy consumed from the grid (kWh) |
-| Active energy export | Cumulative active energy delivered to the grid (kWh) |
-| Reactive energy import | Cumulative reactive energy consumed (kvarh) |
-| Reactive energy export | Cumulative reactive energy delivered (kvarh) |
+- **Active energy import**
+  - **Description**: Cumulative active energy consumed from the grid (kWh).
+
+- **Active energy export**
+  - **Description**: Cumulative active energy delivered to the grid (kWh).
+
+- **Reactive energy import**
+  - **Description**: Cumulative reactive energy consumed (kvarh).
+
+- **Reactive energy export**
+  - **Description**: Cumulative reactive energy delivered (kvarh).
 
 ## Diagnostic sensors
 
 The following diagnostic sensors are also available:
 
-| Sensor | Description |
-|---|---|
-| Uptime | Estimated time the device was last started. Timestamp. |
-| Wi-Fi signal strength | Received signal strength (dBm) |
-| HAN messages successfully parsed | Counter of successfully parsed HAN port messages |
-| HAN buffer overflows | Counter of HAN port buffer overflow events |
+- **Uptime**
+  - **Description**: Estimated time the device was last started. Timestamp.
+
+- **Wi-Fi signal strength**
+  - **Description**: Received signal strength (dBm).
+
+- **HAN messages successfully parsed**
+  - **Description**: Counter of successfully parsed HAN port messages.
+
+- **HAN buffer overflows**
+  - **Description**: Counter of HAN port buffer overflow events.
 
 ## Removing the integration
 
