@@ -1,7 +1,7 @@
 ---
 title: Bitvis Power Hub
-description: Instructions on how to integrate your Bitvis Power Hub into Home Assistant.
-ha_release: '2026.3'
+description: Read real-time electricity data from your smart meter with the Bitvis Power Hub integration for Home Assistant.
+ha_release: 2026.4
 ha_category:
   - Energy
   - Sensor
@@ -17,22 +17,9 @@ ha_domain: bitvis
 ha_integration_type: device
 ---
 
-The **Bitvis Power Hub** {% term integration %} reads real-time electricity data from a [Bitvis Power Hub](https://bitvis.se/) device. The Power Hub connects to the HAN port (Home Area Network) on your smart electricity meter and pushes measurements to Home Assistant over your local network using UDP.
+The **Bitvis Power Hub** {% term integration %} reads real-time electricity data from a [Bitvis Power Hub](https://bitvis.se/) device. The Power Hub connects to the <abbr title="Home Area Network">HAN</abbr> port (a standard port on European smart meters) on your smart electricity meter and pushes measurements to Home Assistant over your local network using UDP.
 
 Because data is pushed directly from the device, no cloud connection or polling is required.
-
-{% include integrations/config_flow.md %}
-
-## Configuration parameters
-
-{% configuration_basic %}
-Host:
-  description: The hostname or IP address of your Bitvis Power Hub on your local network.
-Port:
-  description: The UDP port Home Assistant listens on for data from the device. Defaults to `58220`.
-Name:
-  description: A friendly name for this device in Home Assistant.
-{% endconfiguration_basic %}
 
 ## Prerequisites
 
@@ -44,6 +31,17 @@ Before adding the integration, make sure:
 {% note %}
 The Bitvis Power Hub and Home Assistant must be on the same network subnet, or your router/firewall must be configured to forward UDP traffic between them.
 {% endnote %}
+
+{% include integrations/config_flow.md %}
+
+{% configuration_basic %}
+Host:
+  description: The hostname or IP address of your Bitvis Power Hub on your local network.
+Port:
+  description: The UDP port Home Assistant listens on for data from the device. Defaults to `58220`.
+Name:
+  description: A friendly name for this device in Home Assistant.
+{% endconfiguration_basic %}
 
 ## Sensors
 
@@ -84,8 +82,8 @@ The following diagnostic sensors are also available:
 
 | Sensor | Description |
 |---|---|
-| Uptime | Device uptime (s) |
-| WiFi signal strength | Received signal strength (dBm) |
+| Uptime | Estimated time the device was last started. Timestamp. |
+| Wi-Fi signal strength | Received signal strength (dBm) |
 | HAN messages successfully parsed | Counter of successfully parsed HAN port messages |
 | HAN buffer overflows | Counter of HAN port buffer overflow events |
 
