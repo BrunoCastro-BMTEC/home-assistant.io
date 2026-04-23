@@ -13,6 +13,7 @@ ha_domain: kodi
 ha_config_flow: true
 ha_zeroconf: true
 ha_platforms:
+  - binary_sensor
   - media_player
   - notify
 ha_integration_type: service
@@ -24,6 +25,7 @@ The preferred way to set up the Kodi platform is through discovery, which requir
 
 There is currently support for the following device types within Home Assistant:
 
+- [Binary sensors](#binary-sensors)
 - [Media player](#configuration)
 - [Notifications](#notifications)
 
@@ -456,3 +458,12 @@ actions:
 ```
 
 {% endraw %}
+
+
+## Binary sensors
+
+The integration provides the following binary sensor entity:
+
+- **Screensaver**
+  - **Description**: Indicates whether the Kodi screensaver is currently active.
+
