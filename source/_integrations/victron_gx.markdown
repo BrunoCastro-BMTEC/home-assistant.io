@@ -93,7 +93,7 @@ After setting up the integration, you can adjust runtime settings by selecting *
 
 {% configuration_basic %}
 Update frequency:
-  description: "How often entities are updated with new values from the device, in seconds. Lower values provide more responsive updates but increase MQTT traffic. The default is 30 seconds."
+  description: "How often entities are updated with new values from the device, in seconds. Lower values provide more responsive updates but result in more data stored in your Home Assistant history. The default is 30 seconds."
 {% endconfiguration_basic %}
 
 ## Data updates
@@ -181,7 +181,7 @@ Configurable time-of-day settings, such as:
 
 ## Known limitations
 
-- The integration receives updates through MQTT push, but limits entity updates to at most once every 30 seconds. This means rapidly changing values may appear with a short delay.
+- The integration receives updates through MQTT push, but limits entity updates to at most once every 30 seconds by default. You can adjust this in the [configuration options](#configuration-options). Rapidly changing values may appear with a short delay depending on the configured update frequency.
 
 ## Examples
 
