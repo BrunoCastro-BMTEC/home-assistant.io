@@ -24,6 +24,8 @@ For every channel you add, it will create sensors for:
 
 - Views count
 - Subscriber count
+- The latest upload (both short and video)
+- The latest uploaded short
 - The latest uploaded video
 
 ## Prerequisites
