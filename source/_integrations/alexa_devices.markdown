@@ -8,6 +8,7 @@ ha_category:
   - Select
   - Sensor
   - Switch
+  - To-do list
 ha_release: '2025.6'
 ha_domain: alexa_devices
 ha_config_flow: true
@@ -22,6 +23,7 @@ ha_platforms:
   - select
   - sensor
   - switch
+  - todo
 ha_integration_type: hub
 ha_quality_scale: platinum
 ---
@@ -148,9 +150,10 @@ All Alexa-enabled devices have timestamp sensors that show the next scheduled al
 In addition to sensors, you can use the following entities:
 
 - **Button** - Execute Alexa routines
-- **Notify** - Speak and Announce notifications
+- **Notify** - Speak and announce notifications
 - **Select** - Select default device
 - **Switch** - Do not disturb
+- **To-do list** - Shopping, to-do, and custom lists.
 
 ## Examples
 
