@@ -55,7 +55,7 @@ The integration provides the following sensors:
 
 ## Selects
 
-The integration provides the following choice {% term entities %}, grouped by what they control. Each is exposed as a configuration entity, so they appear under the **Configuration** section of the device page rather than in the main controls.
+The integration provides the following select {% term entities %}, grouped by what they control. Each is exposed as a configuration entity, so they appear under the **Configuration** section of the device page rather than in the main controls.
 
 ### Filtration mode and speed
 
