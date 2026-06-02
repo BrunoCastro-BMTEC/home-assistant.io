@@ -2,6 +2,7 @@
 title: Vistapool
 description: Monitor and control Hayward-branded pool controllers via the Hayward cloud API.
 ha_category:
+  - Select
   - Sensor
 ha_release: 2026.6
 ha_iot_class: Cloud Push
@@ -10,6 +11,7 @@ ha_codeowners:
   - "@fdebrus"
 ha_domain: vistapool
 ha_platforms:
+  - select
   - sensor
 ha_integration_type: hub
 ---
@@ -50,6 +52,23 @@ The integration provides the following sensors:
 - **Electrolysis / Hydrolysis**: current production level in gr/h
 - **Filtration intel time**: daily runtime in Intel mode
 - **Wi-Fi signal strength**: controller RSSI (diagnostic, disabled by default)
+
+## Selects
+
+The integration provides the following select {% term entities %}, grouped by what they control. Each is exposed as a configuration entity, so they appear under the **Configuration** section of the device page rather than in the main controls.
+
+### Filtration mode and speed
+
+- **Pump mode**: how the filtration pump decides when to run. Options are `manual`, `auto`, `heat` (run while heating is active), `smart` (Smart filtration mode), and `intel` (Intel filtration mode).
+- **Pump speed**: speed used when the pump is running in manual mode. Options are `slow`, `medium`, and `high`.
+
+### Timer speeds
+
+The controller has three independent timer slots. Each slot lets you choose the speed the pump should use when that slot is active.
+
+- **Filtration timer speed 1**: speed used for the first timer slot. Options are `slow`, `medium`, and `high`.
+- **Filtration timer speed 2**: same, for the second slot.
+- **Filtration timer speed 3**: same, for the third slot.
 
 ## Known limitations
 
