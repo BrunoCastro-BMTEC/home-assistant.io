@@ -29,7 +29,9 @@ The **OpenEVSE** {% term integration %} allows you to monitor your [OpenEVSE](ht
 
 {% include integrations/config_flow.md %}
 
-## Configuration
+## Supported functionality
+
+The **OpenEVSE** integration provides the following entities:
 
 
 ## Buttons
