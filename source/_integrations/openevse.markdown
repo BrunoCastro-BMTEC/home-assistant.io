@@ -34,7 +34,7 @@ The **OpenEVSE** {% term integration %} allows you to monitor your [OpenEVSE](ht
 The **OpenEVSE** integration provides the following entities:
 
 
-## Buttons
+### Buttons
 
 The integration provides the following button entities to perform actions. The default names are listed below:
 
