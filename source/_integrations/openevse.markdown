@@ -14,6 +14,7 @@ ha_codeowners:
 ha_domain: openevse
 ha_zeroconf: true
 ha_platforms:
+  - button
   - number
   - sensor
 ha_integration_type: device
@@ -28,8 +29,12 @@ The **OpenEVSE** {% term integration %} allows you to monitor your [OpenEVSE](ht
 
 {% include integrations/config_flow.md %}
 
-## Configuration
+### Buttons
 
+The integration provides the following button entities to perform actions. The default names are listed below:
+
+- **Restart EVSE**: Restarts the charging module.
+- **Restart Wi-Fi**: Restarts the Wi-Fi module.
 
 ## Sensors
 
