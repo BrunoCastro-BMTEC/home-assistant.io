@@ -20,6 +20,7 @@ ha_platforms:
   - button
   - camera
   - diagnostics
+  - select
   - sensor
   - switch
   - update
@@ -158,6 +159,12 @@ Reboot the NAS.
 ### Button `shutdown`
 
 Shutdown the NAS.
+
+## Select entities
+
+### Fan speed mode
+
+If your NAS supports it, you can control the system fan speed mode using the **Fan speed mode** select entity. Available modes are **Quiet mode**, **Cool mode**, and **Full-speed mode**.
 
 ## Media source
 
