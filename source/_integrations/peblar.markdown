@@ -94,16 +94,23 @@ to enable them first. See the [enabling or disabling entities](/common-tasks/gen
 documentation for information on how to do this.
 {% endimportant %}
 
+- **Socket lock**: Indicates whether the socket of the charger is currently locked. When this sensor is on ({% term state %}: `on`), the socket is locked; when it is off ({% term state %}: `off`), the socket is unlocked.
+
+{% note %}
+The **Socket lock** binary sensor is only available on Peblar chargers that are equipped with a socket.
+{% endnote %}
+
 ### Buttons
 
 The buttons provided by this integration can be used to trigger an action on
 the charger. The following buttons are available:
 
-- **Identify**: This button can be used to identify the charger. This can be useful if you have multiple chargers and want to identify which one is which. Once pressed, the LED on the charger will start blinking for a few seconds.
-- **Restart**: This button can be used to restart the charger. This can be useful if the charger is not responding as expected.
+- **Identify**: This button can be used to identify the charger. This can be useful if you have multiple chargers and want to identify which one is which. Once pressed, the LED on the charger will start blinking for a few seconds. Disabled by default.
+- **Restart**: This button can be used to restart the charger. This can be useful if the charger is not responding as expected. Disabled by default.
+- **Unlock socket**: This button unlocks the socket on the charger, allowing you to manually release the connector. This is useful when the socket is locked and you need to disconnect your vehicle. This button is enabled by default, and is only available on Peblar chargers that are equipped with a socket.
 
 {% important %}
-These buttons are disabled by default. If you want to use them, you need
+Some of these buttons are disabled by default. If you want to use them, you need
 to enable them first. See the [enabling or disabling entities](/common-tasks/general/#enabling-or-disabling-entities)
 documentation for information on how to do this.
 {% endimportant %}
@@ -193,13 +200,18 @@ documentation for information on how to do this.
 
 ### Switches
 
-This integration provides two switch entities:
+This integration provides the following switch entities:
 
 - **Charge**: This switch allows you to start or stop/pause the charging of your electric vehicle. This can be helpful if you want to temporarily stop charging your electric vehicle, for example, to avoid charging during expensive peak hours.
 - **Force single phase**: This switch can be used to force the charger to use a single phase for charging your electric vehicle. This can be useful if you want to limit your current draw from the charger to a single phase, for example, to prevent overloading your electrical installation.
+- **Keep socket locked**: When enabled, the charger keeps the socket locked when no electric vehicle is connected. This can help prevent unauthorized use of the charger.
 
 {% note %}
 The **Force single phase** switch is only available if your charger is connected to multiple phases. If your charger is connected to a single-phase power source, this switch will not be created.
+{% endnote %}
+
+{% note %}
+The **Keep socket locked** switch is only available on Peblar chargers that are equipped with a socket.
 {% endnote %}
 
 ### Updates
