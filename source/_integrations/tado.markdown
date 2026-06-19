@@ -6,6 +6,7 @@ ha_category:
   - Climate
   - Hub
   - Presence detection
+  - Select
   - Sensor
   - Switch
   - Water heater
@@ -21,6 +22,7 @@ ha_platforms:
   - binary_sensor
   - climate
   - diagnostics
+  - select
   - sensor
   - switch
   - water_heater
@@ -36,6 +38,7 @@ There is currently support for the following device types within Home Assistant:
 - Climate - for every Tado zone.
 - Water heater - for water heater zones.
 - [Presence detection](#presence-detection)
+- Select - for choosing schedule days of the zones
 - Sensor - for some additional information of the zones.
 - Weather - for information about the current weather at the location of your Tado home.
 - Switch - for controlling child lock on supported devices.
