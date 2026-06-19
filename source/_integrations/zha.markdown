@@ -980,6 +980,12 @@ A green light on the top left of the Philips Hue Dimmer Switch remote indicates 
 
 If you are unable to reset the bulb using a method above, remove it from the Hue Bridge (if it was re-discovered by the Hue Bridge) and try the procedure again.
 
+#### Philips Hue Bluetooth lights are discovered in Home Assistant
+
+Some Philips Hue lights that are paired with ZHA, or another Zigbee gateway, can still appear as discoverable by the Philips Hue BLE integration in Home Assistant if they are a [Philips Hue Bluetooth LED light product](https://www.philips-hue.com/en-us/explore-hue/blog/bluetooth-led-lights). This is expected behavior because some Philips Hue Bluetooth LED lights support both Zigbee and Bluetooth at the same time. If you already use the light through ZHA, you can simply ignore or dismiss the Bluetooth discovery.
+
+If you want to also use an optional dual-protocol setup for whatever reason then refer to the [Philips Hue BLE integration documentation](/integrations/hue_ble/#known-limitations).
+
 ### ZHA Start up issue with Home Assistant or Home Assistant Container
 
 On Linux hosts, ZHA can fail to start during Home Assistant startup or restarts because the Zigbee USB device is being claimed by the host's modemmanager service. To fix this, disable the modemmanager on the host system.
