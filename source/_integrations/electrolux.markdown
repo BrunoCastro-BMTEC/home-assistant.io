@@ -10,9 +10,11 @@ ha_integration_type: hub
 ha_config_flow: true
 ha_category:
   - Binary sensor
+  - Number
   - Sensor
 ha_platforms:
   - binary_sensor
+  - number
   - sensor
 ha_quality_scale: bronze
 related:
@@ -38,6 +40,8 @@ Note that feature availability may vary depending on the appliance model.
 The integration supports the following appliance types:
 
 - **Oven**
+- **Fridge**
+- **Hood**
 
 ## Prerequisites
 
@@ -93,6 +97,22 @@ Entity availability depends on the appliance type and model. Some entities may n
 - **UI lock mode**
   - **Description**: Reports if the user interface is locked.
   - **Available for appliance types**: Washing machine, Dryer, Washer dryer, Dishwasher, Refrigerator, Hob.
+
+{% enddetails %}
+
+### Numbers
+
+{% details "List of number entities" %}
+
+- **Target Temperature**
+  - **Description**: Set or report the target temperature.
+  - **Available for appliance types**: Oven, Fridge.
+- **Light Intensity**
+  - **Description**: Adjust or report the light brightness.
+  - **Available for appliance types**: Hood.
+- **Light Color Temperature**
+  - **Description**: Adjust or report the light color temperature.
+  - **Available for appliance types**: Hood.
 
 {% enddetails %}
 
