@@ -33,7 +33,15 @@ Please note that UPnP or NAT-PMP needs to be enabled on your router for this {% 
 
 Some UPnP/IGD devices have a broken UPnP implementation and will provide invalid data or no data at all. A configuration option is provided to fall back to polling of all data for the sensors. Please try this when you feel not all sensors which should be working are working.
 
-## Debugging integration
+## Troubleshooting
+
+### Traffic counters not handling rollover properly
+
+If the **Download speed**, **Upload speed**, **Packet download speed**, or **Packet upload speed** sensors are not working properly, you can fall back to the sensors `without rollover handling`. For example, this can help when an unexpectedly large spike occurs in the sensor values.
+
+These sensors have the suffix `without rollover handling` and will have the state `unavailable` when a rollover is detected. This is the behavior from before Home Assistant 2026.5.
+
+### Debugging the integration
 
 If you have problems with this {% term integration %} you can add debug prints to the log.
 
