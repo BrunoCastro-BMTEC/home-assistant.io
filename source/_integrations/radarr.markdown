@@ -21,6 +21,12 @@ Your API key can be found in Settings > General in the Radarr Web UI.
 
 {% include integrations/config_flow.md %}
 
+## Options
+
+To change the options for Radarr, go to **Settings** > **Devices & services**. Select the **Radarr** integration, then select **Options**.
+
+- **Upcoming days**: Sets how many days ahead the calendar entity checks for upcoming movie releases. The default is `45` days. You can set this value between `1` and `365` days.
+
 ## Integration entities
 
 ### Binary sensor
@@ -29,9 +35,7 @@ Your API key can be found in Settings > General in the Radarr Web UI.
 
 ### Calendar
 
-A {% term calendar %} entity will also be created indicating the day of release and the type of release, such as Cinemas, Digital, or Physical.
-
-A calendar entity will be created indicating the day of release and the type of release, such as Cinemas, Digital, or Physical.
+A {% term calendar %} entity will be created indicating the day of release and type of release, such as Cinemas, Digital, or Physical. The calendar uses the configured **Upcoming days** value when looking ahead for the next release.
 
 ### Sensors
 
