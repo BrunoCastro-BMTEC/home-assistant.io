@@ -56,15 +56,53 @@ latest release from the [WLED GitHub releases page](https://github.com/wled/WLED
 
 {% configuration_basic %}
 Host:
-    description: "Hostname or IP address of your WLED device."
+  description: Hostname or IP address of your WLED device.
 {% endconfiguration_basic %}
 
 {% include integrations/option_flow.md %}
 
 {% configuration_basic %}
 Keep Master Light:
-  description: Keep the master light (the main light entity that controls the entire WLED device), even if there is only 1 segment. This ensures the master light is always there, in case you are automating segments to be added and removed dynamically.
+  description: Keep the main light entity even when there is only 1 segment. See [Keep Master Light option](#keep-master-light-option) for details.
 {% endconfiguration_basic %}
+
+## Using WLED segments
+
+WLED can split a single LED strip into multiple segments. Each segment can be
+controlled independently — with its own color, effect, speed, and intensity.
+Home Assistant reflects this structure: every segment gets its own set of
+{% term entities %} for lights, color palette selects, speed and intensity
+numbers, and freeze and reverse switches.
+
+### Keep Master Light option
+
+The **Keep Master Light** option controls whether the main light
+{% term entity %} is always present or only created when needed.
+
+**Enabled (default):** The main light {% term entity %}
+is always present, regardless of how many segments are active. This is the
+recommended mode — it keeps entities thin and separate, with the main light
+controlling the device and each segment controlling only itself.
+
+- The **main light** {% term entity %} is the primary {% term entity %} of the
+  device and is named after the WLED device (for example, "Garage Door Light").
+  It controls the overall power and brightness of the entire strip.
+- Each segment gets its own {% term entity %} with a segment number in the name
+  (for example, "Garage Door Light Segment 0", "Garage Door Light Segment 1").
+
+**Disabled — simplified single-segment mode:** When there is only 1 segment,
+the main light {% term entity %} is not created. Instead, segment 0 acts as
+the primary {% term entity %} of the device: it is named after the WLED device
+(for example, "Garage Door Light") without any segment prefix, and it controls
+both the strip power and the segment. Entity names for segment-specific
+controls (color palette, speed, intensity, freeze, reverse) also omit the
+segment prefix (for example, "Speed" instead of "Segment 0 speed").
+
+When a second segment is added, the main light {% term entity %} is created
+automatically. Be aware that this changes the role of the segment 0 entity —
+it no longer controls the overall strip power and brightness. If you use
+automations that rely on the device-named entity to control the whole strip,
+enabling **Keep Master Light** is recommended.
 
 ## Supported functionality
 
@@ -72,27 +110,13 @@ The **WLED** integration provides the following entities.
 
 ### Lights
 
-This {% term integration %} adds the WLED device as a light in Home Assistant.
-Home Assistant treats every segment of the LED strip as a separate light
-{% term entity %}.
+The integration creates the following light {% term entities %}:
+
+- **Segment lights**: one light {% term entity %} per segment, controlling its color, effect, and brightness.
+- **Main light**: controls the overall power and brightness of the entire strip. See [Using WLED segments](#using-wled-segments) for details on when this entity is created.
 
 Only native supported features of a light in Home Assistant are supported
 (which includes effects).
-
-#### Using WLED segments
-
-WLED can split a single LED strip into multiple segments. These segments can be
-controlled separately in WLED and in Home Assistant as well.
-
-If WLED has 1 segment defined (the default), that one segment controls the whole
-LED strip. Home Assistant creates a single light {% term entity %} to control the
-strip.
-
-If WLED has 2 or more segments, each segment gets its own light {% term entity %} in
-Home Assistant. Additionally, a master light {% term entity %} is created. This master
-{% term entity %} controls the strip power and overall brightness applied to all segments.
-
-Additionally, select, number, and switch entities described below will be created for each segment.
 
 ### Selects
 
@@ -143,7 +167,7 @@ Can be configured on the WLED itself under
 #### Sync receive and sync send
 
 Toggles the synchronization between multiple WLED devices.
-Can be configured on the WLED itself under 
+Can be configured on the WLED itself under
 **Settings** > **Sync Interfaces** > **WLED Broadcast**.
 
 [WLED Sync documentation](https://kno.wled.ge/interfaces/udp-notifier/)
@@ -196,7 +220,7 @@ Information about new WLED releases is checked independently, once every 3 hours
 
 - The integration does not support controlling WLED usermods, such as the AudioReactive usermod. Features like toggling the microphone on or off are not available.
 
-- There is no segment master control to apply changes (color, effect, brightness) to all segments in a single action. To control multiple segments at once, you can group them using a [light group](/integrations/group#light-group), though this sends separate requests per segment and may result in less smooth transitions compared to WLED's native multi-segment control.
+- There is no segment main control to apply changes (color, effect, brightness) to all segments in a single action. To control multiple segments at once, you can group them using a [light group](/integrations/group#light-group), though this sends separate requests per segment and may result in less smooth transitions compared to WLED's native multi-segment control.
 
 - Only the primary color of a segment can be set through the integration. The secondary and tertiary colors that many WLED effects use cannot be controlled directly from Home Assistant. The workaround is to configure those colors in the WLED app or web interface, save the configuration as a preset, and then activate that preset from Home Assistant — the preset restores all colors, including secondary and tertiary.
 
@@ -226,7 +250,7 @@ data:
   effect: "{{ state_attr('light.wled', 'effect_list') | random }}"
 ```
 
-It is recommended to select an effect that matches the capabilities of your WLED device (e.g., 1D, 2D, or Sound Reactive). You can refer to the [WLED effect list](https://kno.wled.ge/features/effects/) to explore available options. Once you identify compatible effects, you can randomize them based on their IDs.
+It is recommended to select an effect that matches the capabilities of your WLED device (for example, 1D, 2D, or Sound Reactive). You can refer to the [WLED effect list](https://kno.wled.ge/features/effects/) to explore available options. Once you identify compatible effects, you can randomize them based on their IDs.
 
 Below is an example of how to select a random effect with an ID between 1 and 117, excluding retired effects:
 
@@ -255,7 +279,7 @@ data:
 ### Activating a preset
 
 Activating a preset is an easy way to set a WLED light to a specific
-configuration. Here is an example action to set a WLED light 
+configuration. Here is an example action to set a WLED light
 to a preset called My Preset:
 
 ```yaml
@@ -282,7 +306,7 @@ An automation to turn on a WLED light and select a specific palette and
 set intensity, and speed can be created by first calling the `light.turn_on`
 action, then calling the `select.select_option` action to select the
 palette, then call the `number.set_value` action to set the intensity
-and again to set the speed. 
+and again to set the speed.
 
 Here is an example of all of these put together into an automation:
 
