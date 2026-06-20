@@ -89,9 +89,18 @@ If your MQTT password changes or the security profile on your Victron device is 
 
 On success, the integration reloads automatically.
 
+## Configuration options
+
+After setting up the integration, you can adjust runtime settings by selecting **Configure** on the integration card in {% my integrations title="**Settings** > **Devices & services**" %}.
+
+{% configuration_basic %}
+Update frequency:
+  description: "How often entities are updated with new values from the device, in seconds. Lower values provide more responsive updates but result in more data stored in your Home Assistant history. The default is 30 seconds."
+{% endconfiguration_basic %}
+
 ## Data updates
 
-Entities are updated only when new values are received from the device, but no more frequently than every 30 seconds.
+Entities are updated only when new values are received from the device, but no more frequently than every 30 seconds by default. You can change the update frequency in the [configuration options](#configuration-options).
 
 ## Supported functionality
 
@@ -174,7 +183,7 @@ Configurable time-of-day settings, such as:
 
 ## Known limitations
 
-- The integration receives updates through MQTT push, but limits entity updates to at most once every 30 seconds. This means rapidly changing values may appear with a short delay.
+- The integration receives updates through MQTT push, but limits entity updates to at most once every 30 seconds by default. You can adjust this in the [configuration options](#configuration-options). Rapidly changing values may appear with a short delay depending on the configured update frequency.
 
 ## Examples
 
