@@ -551,7 +551,7 @@ Although not a replacement for individual energy or power measurement devices, w
 
 ## Actions
 
-Available actions are: `switch.turn_on`, `switch.turn_off`, `switch.toggle`, [`number.set_value`](#action-numberset_value), [`select.select`](#action-selectselect)
+Available actions are: `switch.turn_on`, `switch.turn_off`, `switch.toggle`, [`number.set_value`](#action-numberset_value), [`select.select`](#action-selectselect), [`enphase_envoy.inspect`](#action-enphase_envoyinspect).
 
 ### Action `switch.turn_on`/`switch.turn_off`/`switch.toggle`
 
@@ -633,6 +633,59 @@ data:
 {% note %}
 Technically `select.first`, `select.last`, `select.previous`, `select.next` are available as well, but as there's no logical sequence in the values to select, their use is not advocated.
 {% endnote %}
+
+### Action `enphase_envoy.inspect`
+
+The action `enphase_envoy.inspect` returns data from the specified endpoint in the Envoy device. You can use this action to inspect any endpoint in the Envoy by using {% my developer_services title="**Settings** > **Developer tools** > **Actions**" %}. In the **Action** dropdown, select **Inspect Envoy endpoint**. Then configure the desired attributes as listed below.
+
+| Data attribute | Optional | Description |
+| - | - | - |
+| `endpoint` | no | The Envoy endpoint to inspect. Start with a leading `/`. For example, use `/api/v1/production` |
+| `device_id` | yes | The `device_id` of the Envoy to inspect. You do not need to specify a `device_id` when only a single Envoy is configured. In UI mode, select the checkbox, then select an Envoy device from the drop-down list. In YAML mode, enter a `device_id` or use an expression like `device_id('sensor.envoy_123456789012_current_power_production')`. |
+
+{% details "Inspect Envoy Endpoint YAML example" %}
+
+Example with a single envoy installed, no Envoy `device_id` specified:
+
+{% raw %}
+
+```yaml
+action: enphase_envoy.inspect
+data:
+  endpoint: /api/v1/production
+```
+
+{% endraw %}
+
+Response returns requested endpoint in `endpoint` key and endpoint data in `data` key. Above example response:
+
+{% raw %}
+
+```json
+{
+  "endpoint":"/api/v1/production",
+  "data":
+    {
+      "wattHoursToday":5552,
+      "wattHoursSevenDays":84640,
+      "wattHoursLifetime":25882770,
+      "wattsNow":0
+    }
+}
+```
+
+{% endraw %}
+
+{% enddetails %}
+
+{% details "Inspect Envoy Endpoint UI example" %}
+
+<figure>
+  <img src="/images/integrations/enphase_envoy/enphase_envoy_inspect_action_ui.png" alt="Screenshot of Inspect Envoy endpoint action for `/api/v1/production`.">
+  <figcaption>Screenshot of Inspect Envoy endpoint action specifying the `/api/v1/production` endpoint.</figcaption>
+</figure>
+
+{% enddetails %}
 
 ## Envoy replacement
 
